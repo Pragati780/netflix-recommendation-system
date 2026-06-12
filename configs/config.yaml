@@ -1,0 +1,91 @@
+# =============================================================
+# Netflix Recommendation System - Central Configuration
+# =============================================================
+
+project:
+  name: "Netflix Prize Recommendation System"
+  version: "1.0.0"
+  random_seed: 42
+
+# ---------------------------
+# Data Paths
+# ---------------------------
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  interim_dir: "data/interim"
+  ratings_file: "data/processed/ratings.csv"
+  movies_file: "data/processed/movies.csv"
+
+# ---------------------------
+# Data Sampling
+# ---------------------------
+sampling:
+  use_sample: true               # Set false to use full dataset
+  sample_users: 10000            # Number of users to sample
+  min_ratings_per_user: 20       # Filter users with fewer ratings
+  min_ratings_per_movie: 50      # Filter movies with fewer ratings
+  random_seed: 42
+
+# ---------------------------
+# Train / Test Split
+# ---------------------------
+split:
+  test_size: 0.2
+  random_state: 42
+  strategy: "random"             # Options: random, temporal
+
+# ---------------------------
+# Relevance Threshold
+# ---------------------------
+evaluation:
+  relevance_threshold: 3.5       # Ratings >= this are considered relevant
+  top_k: 10                      # Top-K for ranking metrics
+
+# ---------------------------
+# Item-Based CF
+# ---------------------------
+item_cf:
+  similarity_metric: "cosine"    # Options: cosine, pearson
+  min_common_users: 5            # Minimum common users for similarity
+  top_n_similar: 50              # Top N similar items to consider
+  top_k_recommendations: 10
+
+# ---------------------------
+# SVD Model (Surprise)
+# ---------------------------
+svd:
+  n_factors: 100
+  n_epochs: 20
+  lr_all: 0.005
+  reg_all: 0.02
+  top_k_recommendations: 10
+  cv_folds: 5
+
+# ---------------------------
+# SVD Hyperparameter Tuning
+# ---------------------------
+svd_tuning:
+  param_grid:
+    n_factors: [50, 100, 150]
+    n_epochs: [20, 30]
+    lr_all: [0.002, 0.005]
+    reg_all: [0.02, 0.1]
+  measures: ["rmse", "mae"]
+  cv_folds: 3
+
+# ---------------------------
+# Visualization
+# ---------------------------
+visualization:
+  figure_dir: "reports/figures"
+  dpi: 150
+  style: "seaborn-v0_8-whitegrid"
+  color_palette: "viridis"
+
+# ---------------------------
+# Report
+# ---------------------------
+report:
+  output_dir: "reports"
+  sample_users: 5                # Number of sample users for recommendation display

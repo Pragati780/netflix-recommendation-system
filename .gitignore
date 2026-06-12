@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data
+data/raw/*
+!data/raw/.gitkeep
+
+# Large processed data
+data/processed/*.csv
+data/interim/*
+
+# Models
+models/*.pkl
+models/*.joblib
+models/*.npy
+
+# Reports
+reports/figures/*.png
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
